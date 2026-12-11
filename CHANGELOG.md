@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1](https://github.com/nueip/yii2-common/compare/v1.2.0...v1.2.1) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* 新增 dependabot.yml 讓依賴與 action 升級自動開 PR ([8321633](https://github.com/nueip/yii2-common/commit/8321633a9571fffcf27a546cd480db8430650242))
+* 新增 dependabot.yml 讓依賴與 action 升級自動開 PR ([f9c3a05](https://github.com/nueip/yii2-common/commit/f9c3a05bbbd30121df73f92cfc5953fbc8167bb8))
+
 ## [1.2.0](https://github.com/nueip/yii2-common/compare/1.1.1...v1.2.0) (2025-07-15)
 
 
