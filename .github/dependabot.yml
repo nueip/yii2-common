@@ -1,0 +1,47 @@
+# Dependabot：依賴升級由 Dependabot 開 PR，security advisory 出現時能立即收到升級 PR；寫法沿用 rd2-api／bi-vue。
+# 新版發佈後等 7 天才開 PR（cooldown），避開剛發佈就被汙染或撤回的版本。
+version: 2
+
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '08:00'
+      timezone: Asia/Taipei
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'chore(deps)'
+    cooldown:
+      default-days: 7
+    # dev 依賴 minor + patch 一包；生產依賴只併 patch，minor／major 個別開，降低意外破壞風險
+    groups:
+      dev-minor-patch:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+      prod-patch:
+        dependency-type: production
+        update-types:
+          - patch
+
+  # GitHub Actions 第三方 action 版本；directory: / 會一併掃 .github/workflows/ 與 .github/actions/*
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - ci
+      - dependencies
+    commit-message:
+      prefix: 'chore(ci)'
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - '*'
